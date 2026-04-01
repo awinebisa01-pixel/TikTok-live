@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVE Rewards</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  margin: 0;
+}
+
+.container {
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.balance {
+  text-align: center;
+}
+
+.balance h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 25px;
+  border: none;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.transfer {
+  background: #ff2c55;
+  color: white;
+}
+
+.exchange {
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.limit {
+  font-size: 14px;
+  color: gray;
+}
+
+.popup {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  padding: 20px;
+  border-radius: 20px 20px 0 0;
+  display: none;
+}
+
+.popup input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.popup button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 15px;
+  background: #ff2c55;
+  color: white;
+  border: none;
+  border-radius: 25px;
+}
+
+.transaction {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+✔ Identity verified
+</div>
+
+<div class="card balance">
+<p>Available rewards</p>
+<h1 id="balance">$5000</h1>
+
+<button class="btn transfer" onclick="openTransfer()">Transfer</button>
+<button class="btn exchange" onclick="exchange()">Exchange</button>
+</div>
+
+<div class="card limit">
+Daily transfer: <span id="daily">0</span> / 10000
+</div>
+
+<div class="card">
+<h3>Transactions</h3>
+<div id="transactions"></div>
+</div>
+
+</div>
+
+<!-- TRANSFER POPUP -->
+<div id="popup" class="popup">
+  <h3>Send Rewards</h3>
+  <input id="username" placeholder="Enter username">
+  <input id="amount" placeholder="Enter amount" type="number">
+  <button onclick="send()">Send</button>
+</div>
+
+<script>
+let balance = 5000;
+let daily = 0;
+
+function updateUI() {
+  document.getElementById("balance").innerText = "$" + balance;
+  document.getElementById("daily").innerText = daily;
+}
+
+function openTransfer() {
+  document.getElementById("popup").style.display = "block";
+}
+
+function send() {
+  let user = document.getElementById("username").value;
+  let amount = parseInt(document.getElementById("amount").value);
+
+  if (!user || !amount) {
+    alert("Fill all fields");
+    return;
+  }
+
+  if (amount > balance) {
+    alert("Not enough balance");
+    return;
+  }
+
+  balance -= amount;
+  daily += amount;
+
+  addTransaction("Sent $" + amount + " to " + user);
+
+  document.getElementById("popup").style.display = "none";
+  updateUI();
+}
+
+function exchange() {
+  let amount = prompt("Enter amount to withdraw");
+
+  if (!amount || amount > balance) {
+    alert("Invalid amount");
+    return;
+  }
+
+  balance -= amount;
+  addTransaction("Withdrew $" + amount);
+
+  updateUI();
+}
+
+function addTransaction(text) {
+  let div = document.createElement("div");
+  div.className = "transaction";
+  div.innerText = text;
+  document.getElementById("transactions").prepend(div);
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
